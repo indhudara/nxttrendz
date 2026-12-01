@@ -7,7 +7,7 @@ from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from .pagination import ProductPagination
 from .permissions import IsSellerOrReadOnly as IsSeller
-from .filters import ProductFilter
+from .filters imp ort ProductFilter
 
 
 # Prime products are a members-only benefit. Both views ask this one function
