@@ -8,7 +8,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from .pagination import ProductPagination
 from .permissions import IsSellerOrReadOnly as IsSeller
 from .filters import ProductFilter
-
+# Testing GitHub webhook
 
 # Prime products are a members-only benefit. Both views ask this one function
 # what the caller is allowed to see, so the rule is written down exactly once.
