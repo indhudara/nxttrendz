@@ -5,6 +5,7 @@ pipeline {
         DOCKER_ID = 'indhudara'
         BACKEND = "${DOCKER_ID}/nxttrendz-backend"
         FRONTEND = "${DOCKER_ID}/nxttrendz-frontend"
+        EC2_HOST = '172.31.33.124'
     }
 
     stages {
