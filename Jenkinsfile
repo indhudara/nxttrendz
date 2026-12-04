@@ -35,5 +35,19 @@ pipeline {
                 }
             }
         }
+        stage('Deploy') {
+            steps {
+                sshagent(['ec2-ssh-key']) {
+                    sh '''
+                        ssh -o StrictHostKeyChecking=no ubuntu@$EC2_HOST "
+                            cd /home/ubuntu &&
+                            sed -i 's/^IMAGE_TAG=.*/IMAGE_TAG=$BUILD_NUMBER/' .env &&
+                            sudo docker compose pull &&
+                            sudo docker compose up -d
+                        "
+                    '''
+                }
+            }
+        }
     }
 }
