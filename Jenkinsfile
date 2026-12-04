@@ -1,38 +1,22 @@
-pipeline {
-    agent any
-
-    environment {
-        DOCKER_ID = 'indhudara'
-        BACKEND = "${DOCKER_ID}/nxttrendz-backend"
-        FRONTEND = "${DOCKER_ID}/nxttrendz-frontend"
+```groovy
+stage('Build') {
+    steps {
+        sh 'docker build -t $BACKEND:v$BUILD_NUMBER ./backend'
+        sh 'docker build -t $FRONTEND:v$BUILD_NUMBER ./frontend'
     }
+}
 
-    stages {
-        stage('Checkout') {
-            steps {
-                git branch: 'main', url: 'https://github.com/indhudara/nxttrendz.git'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                sh 'docker build -t $BACKEND:$BUILD_NUMBER ./backend'
-                sh 'docker build -t $FRONTEND:$BUILD_NUMBER ./frontend'
-            }
-        }
-
-        stage('Push') {
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'dockerhub-credentials',
-                    usernameVariable: 'DOCKER_USER',
-                    passwordVariable: 'DOCKER_PASS'
-                )]) {
-                    sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
-                    sh 'docker push $BACKEND:$BUILD_NUMBER'
-                    sh 'docker push $FRONTEND:$BUILD_NUMBER'
-                }
-            }
+stage('Push') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'dockerhub-credentials',
+            usernameVariable: 'DOCKER_USER',
+            passwordVariable: 'DOCKER_PASS'
+        )]) {
+            sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+            sh 'docker push $BACKEND:v$BUILD_NUMBER'
+            sh 'docker push $FRONTEND:v$BUILD_NUMBER'
         }
     }
 }
+```
